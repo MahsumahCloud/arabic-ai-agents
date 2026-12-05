@@ -159,3 +159,37 @@ def test_rewritten_description_triggers_the_skill():
     request = "اكتب محضر هذا الاجتماع"
     assert loader5.pick_skill(request, [vague]) is None
     assert loader5.pick_skill(request, [better]).name == "helper"
+
+
+# ---- lesson 06 --------------------------------------------------------------
+
+ex6_1 = load("solutions/06/ex1_word_count.py")
+ex6_2 = load("solutions/06/ex2_two_servers.py")
+client6 = load("lessons/06/mcp_client.py")
+server6 = load("lessons/06/mcp_server.py")
+
+
+def _mcp(handle):
+    return client6.MCPClient(client6.InProcessTransport(handle))
+
+
+def test_word_count_tool_is_listed_and_counts():
+    mcp = _mcp(ex6_1.handle)
+    assert [t["name"] for t in mcp.list_tools()][-1] == "word_count"
+    assert mcp.call_tool("word_count", {"text": "السَّلامُ عليكم، يا أهلَ الرياض! 2026"}) == ("6", False)
+    assert mcp.call_tool("word_count", {"text": ""})[1] is True
+    assert [t["name"] for t in server6.TOOLS] == ["normalize_arabic", "vat_total", "riyadh_time"]
+
+
+def test_router_prefixes_names_and_routes_back():
+    router = ex6_2.Router({"desk": _mcp(server6.handle), "extra": _mcp(ex6_1.handle)})
+    names = [t["name"] for t in router.tools]
+    assert "desk__vat_total" in names and "extra__vat_total" in names and "extra__word_count" in names
+    assert len(names) == len(set(names)) == 7
+    assert router.call("extra__word_count", {"text": "واحد اثنان"}) == ("2", False)
+    assert router.call("desk__word_count", {"text": "x"})[1] is True
+
+
+def test_router_rejects_bad_labels():
+    with pytest.raises(ValueError):
+        ex6_2.Router({"Desk.Server": _mcp(server6.handle)})

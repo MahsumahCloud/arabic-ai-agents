@@ -78,6 +78,18 @@ Terms are listed in the order they appear in the lessons. The [Arabic glossary](
 | Explicit Consent | A clear yes from the user; silence or "maybe" is not consent | 05 |
 | Path Traversal | An attempt to read or write outside the allowed folder with a path such as `../` | 05 |
 | Symbolic Link | A file that points at another file, possibly outside the folder it appears to be in | 05 |
+| Model Context Protocol (MCP) | An open standard that lets any application discover a server's tools and call them in a shared language | 06 |
+| MCP Server | A program that defines tools, runs them and returns their results to any client that speaks the protocol | 06 |
+| MCP Client | The program that starts the server, talks to it, and forwards the model's requests after the user approves | 06 |
+| JSON-RPC | A message format: a request with an `id`, a `method` and `params`; a reply with the same `id` plus a `result` or an `error` | 06 |
+| stdio Transport | The client starts the server as a subprocess and talks to it over stdin and stdout, one JSON line per message | 06 |
+| Stateless Protocol | The server remembers nothing from earlier requests, so every request carries all it needs | 06 |
+| Request Metadata (`_meta`) | A field on every request with the protocol version, the client's capabilities and its identity | 06 |
+| Server Discovery (`server/discover`) | A request that returns the versions a server supports, its capabilities and its name | 06 |
+| Input Schema | A JSON Schema describing a tool's input: the fields, their types and which are required | 06 |
+| Protocol Error | A problem with the request itself, sent as a JSON-RPC `error` and read by the client | 06 |
+| Tool Error | A normal result with `isError: true` and a message the model reads to fix its input | 06 |
+| Allow-list | The tools a client lets run without asking, decided by the user, not the server | 06 |
 
 ---
 

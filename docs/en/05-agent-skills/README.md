@@ -275,4 +275,4 @@ Full definitions in the [glossary](../glossary.md).
 
 ---
 
-<p align="center"><b>Previous:</b> <a href="../04-spec-driven/README.md">Lesson 04: Spec-driven development</a> · <a href="../../../README.en.md#course-map">Course map</a> · <b>Next:</b> Lesson 06 on the course map</p>
+<p align="center"><b>Previous:</b> <a href="../04-spec-driven/README.md">Lesson 04: Spec-driven development</a> · <a href="../../../README.en.md#course-map">Course map</a> · <b>Next:</b> <a href="../06-mcp/README.md">Lesson 06: MCP</a></p>
