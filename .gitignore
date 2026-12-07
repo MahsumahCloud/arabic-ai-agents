@@ -21,3 +21,5 @@ assets/previews/
 __pycache__/
 .pytest_cache/
 .env
+lessons/07/memory.json
+lessons/07/*.tmp

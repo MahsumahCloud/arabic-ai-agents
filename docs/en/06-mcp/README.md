@@ -268,4 +268,4 @@ Full definitions in the [glossary](../glossary.md).
 
 ---
 
-<p align="center"><b>Previous:</b> <a href="../05-agent-skills/README.md">Lesson 05: Agent skills</a> · <a href="../../../README.en.md#course-map">Course map</a> · <b>Next:</b> Lesson 07 on the course map</p>
+<p align="center"><b>Previous:</b> <a href="../05-agent-skills/README.md">Lesson 05: Agent skills</a> · <a href="../../../README.en.md#course-map">Course map</a> · <b>Next:</b> <a href="../07-memory-rag/README.md">Lesson 07: Long-term memory and retrieval</a></p>

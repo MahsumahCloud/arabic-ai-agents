@@ -19,7 +19,7 @@
 <p align="center">
   <img alt="Python 3.10+" src="assets/badges/python-en.svg" height="34">
   <img alt="Tests: offline, no API key" src="assets/badges/tests-en.svg" height="34">
-  <img alt="Lessons: 7 of 13" src="assets/badges/lessons-en.svg" height="34">
+  <img alt="Lessons: 8 of 13" src="assets/badges/lessons-en.svg" height="34">
   <img alt="Code: MIT" src="assets/badges/code-en.svg" height="34">
   <img alt="Content: CC BY 4.0" src="assets/badges/content-en.svg" height="34">
 </p>
@@ -75,7 +75,7 @@ On the way there, you build by hand:
 | <img src="assets/icons/spec.svg" width="32" height="32" alt=""> | 04 | [Spec-driven development](docs/en/04-spec-driven/README.md) | Constitution, spec, plan, tasks and implementation with a coding agent, a bug-fixing path, and assessing an idea before building it | **available** |
 | <img src="assets/icons/skills.svg" width="32" height="32" alt=""> | 05 | [Agent skills](docs/en/05-agent-skills/README.md) | What a skill is, how an agent decides to load one, and building a skill that finds skills, ranks them by trust and installs one only with your consent | **available** |
 | <img src="assets/icons/mcp.svg" width="32" height="32" alt=""> | 06 | [MCP: build a tool server](docs/en/06-mcp/README.md) | A tool server from scratch with no framework, JSON-RPC over stdio, a stateless protocol, the two kinds of error, and wiring the server to a Claude agent with your approval | **available** |
-| <img src="assets/icons/memory-soon.svg" width="32" height="32" alt=""> | 07 | Long-term memory and retrieval (RAG) | Embeddings, semantic search, and managing long context | coming soon |
+| <img src="assets/icons/memory.svg" width="32" height="32" alt=""> | 07 | [Long-term memory and retrieval (RAG)](docs/en/07-memory-rag/README.md) | Chunking documents, vectors you build by hand, hybrid keyword and vector search, a context budget, source citations with `search_result` blocks, and a long-term memory written only with your approval that refuses secrets | **available** |
 | <img src="assets/icons/eval-soon.svg" width="32" height="32" alt=""> | 08 | Evaluating agents | Measuring an agent's quality with numbers, not impressions | coming soon |
 | <img src="assets/icons/security-soon.svg" width="32" height="32" alt=""> | 09 | Agent security | Permissions, prompt injection, approvals, and logs | coming soon |
 | <img src="assets/icons/multi-soon.svg" width="32" height="32" alt=""> | 10 | Multi-agent systems | When to split work across several agents, and how | coming soon |
@@ -99,6 +99,7 @@ python lessons/03/research_agent.py
 python lessons/04/spec_check.py lessons/04/example   # read the spec before building
 python lessons/05/skill_finder.py "hijri calendar"    # find a skill, install only on yes
 python lessons/06/mcp_client.py                       # start an MCP server, list its tools
+python lessons/07/rag_agent.py --search "أين أركن سيارتي؟"   # "where do I park?": hybrid search, offline
 ```
 
 The Arabic prompt above asks "what is 15% of 2480?" (written with Arabic-Indic digits, which the calculator tool accepts). Details, the Windows steps, and how cost is calculated are all in [Lesson 00](docs/en/00-setup/README.md).

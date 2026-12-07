@@ -19,7 +19,7 @@
 <p align="center">
   <img alt="Python 3.10+" src="assets/badges/python-ar.svg" height="34">
   <img alt="الاختبارات: دون اتصال وبلا مفتاح" src="assets/badges/tests-ar.svg" height="34">
-  <img alt="الدروس: 7 من 13" src="assets/badges/lessons-ar.svg" height="34">
+  <img alt="الدروس: 8 من 13" src="assets/badges/lessons-ar.svg" height="34">
   <img alt="الشيفرة: MIT" src="assets/badges/code-ar.svg" height="34">
   <img alt="المحتوى: CC BY 4.0" src="assets/badges/content-ar.svg" height="34">
 </p>
@@ -88,7 +88,7 @@ plan: ابحث عن مراحل الثمرة / اقرأ الأسطر / أجب م�
 | <img src="assets/icons/spec.svg" width="32" height="32" alt=""> | 04 | [التطوير الموجّه بالمواصفات](docs/04-spec-driven/README.md) | الدستور والمواصفات والخطة والمهام والتنفيذ مع وكيل البرمجة، ومسار إصلاح الأخطاء، وتقييم الفكرة قبل بنائها | **متاح** |
 | <img src="assets/icons/skills.svg" width="32" height="32" alt=""> | 05 | [مهارات الوكيل الذكي](docs/05-agent-skills/README.md) | ما المهارة، وكيف يقرر الوكيل أن يحمّلها، وبناء مهارة تبحث عن المهارات وترتّبها بالثقة وتثبّتها بموافقتك | **متاح** |
 | <img src="assets/icons/mcp.svg" width="32" height="32" alt=""> | 06 | [بروتوكول MCP: ابنِ خادم أدوات](docs/06-mcp/README.md) | خادم أدوات من الصفر بلا إطار عمل، ورسائل JSON-RPC عبر stdio، وبروتوكول بلا حالة، ونوعا الخطأ، وربط الخادم بوكيل Claude بموافقتك | **متاح** |
-| <img src="assets/icons/memory-soon.svg" width="32" height="32" alt=""> | 07 | الذاكرة الطويلة والاسترجاع (RAG) | التضمينات، والبحث الدلالي، وإدارة السياق الطويل | قريباً |
+| <img src="assets/icons/memory.svg" width="32" height="32" alt=""> | 07 | [الذاكرة الطويلة والاسترجاع (RAG)](docs/07-memory-rag/README.md) | تقطيع المستندات، ومتجهات تبنيها بيدك، وبحث هجين بالكلمات والمتجهات، وميزانية السياق، واستشهاد بالمصدر بكتل `search_result`، وذاكرة طويلة لا تُكتب إلا بموافقتك وترفض الأسرار | **متاح** |
 | <img src="assets/icons/eval-soon.svg" width="32" height="32" alt=""> | 08 | تقييم الوكلاء | كيف تقيس جودة الوكيل بأرقام لا بانطباعات | قريباً |
 | <img src="assets/icons/security-soon.svg" width="32" height="32" alt=""> | 09 | أمان الوكلاء | الصلاحيات، وحقن التعليمات، والموافقات، والسجلات | قريباً |
 | <img src="assets/icons/multi-soon.svg" width="32" height="32" alt=""> | 10 | أنظمة الوكلاء المتعددين | متى تقسم العمل بين عدة وكلاء، وكيف | قريباً |
@@ -115,6 +115,7 @@ python lessons/03/research_agent.py
 python lessons/04/spec_check.py lessons/04/example   # read the spec before building
 python lessons/05/skill_finder.py "التاريخ الهجري"    # find a skill, install only on yes
 python lessons/06/mcp_client.py                       # start an MCP server, list its tools
+python lessons/07/rag_agent.py --search "أين أركن سيارتي؟"   # hybrid search, offline
 ```
 
 </div>

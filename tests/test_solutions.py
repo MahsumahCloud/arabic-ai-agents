@@ -193,3 +193,46 @@ def test_router_prefixes_names_and_routes_back():
 def test_router_rejects_bad_labels():
     with pytest.raises(ValueError):
         ex6_2.Router({"Desk.Server": _mcp(server6.handle)})
+
+
+# ---- lesson 07 --------------------------------------------------------------
+
+ex7_1 = load("solutions/07/ex1_diverse_results.py")
+ex7_2 = load("solutions/07/ex2_expiring_memory.py")
+
+
+def _twin_kb():
+    chunk = load("lessons/07/chunking.py").Chunk
+    chunks = [
+        chunk("a#1", "a", "الرسوم", "الرسوم الشهرية خمسون ريالاً للعضو"),
+        chunk("a#2", "a", "الرسوم", "الرسوم الشهرية خمسون ريالاً للعضو الجديد"),
+        chunk("b#1", "b", "الطلاب", "الطلاب يدفعون نصف الرسوم ببطاقة سارية"),
+    ]
+    return ex7_1.KnowledgeBase(chunks)
+
+
+def test_mmr_skips_the_near_duplicate():
+    kb = _twin_kb()
+    plain = [h.chunk.id for h in kb.search("الرسوم الشهرية للعضو", limit=2)]
+    diverse = [h.chunk.id for h in ex7_1.diverse_search(kb, "الرسوم الشهرية للعضو", limit=2, lambda_=0.5)]
+    assert plain == ["a#1", "a#2"]
+    assert diverse == ["a#1", "b#1"]
+    assert [h.chunk.id for h in ex7_1.diverse_search(kb, "الرسوم الشهرية للعضو", limit=2, lambda_=1.0)] == plain
+    with pytest.raises(ValueError):
+        ex7_1.diverse_search(kb, "x", lambda_=2)
+
+
+def test_expiring_memory(tmp_path):
+    from datetime import datetime, timedelta, timezone
+
+    start = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    store = ex7_2.ExpiringMemory(tmp_path / "m.json", ttl_days=7)
+    store.remember("أنا مسافر هذا الأسبوع", now=start)
+    store.remember("أنا طالب جامعي", now=start, keep=True)
+    assert [c.id for c in store.active_chunks(start + timedelta(days=3))] == ["memory#1", "memory#2"]
+    assert [c.id for c in store.active_chunks(start + timedelta(days=8))] == ["memory#2"]
+    assert store.purge(start + timedelta(days=8)) == 1
+    reopened = ex7_2.ExpiringMemory(tmp_path / "m.json", ttl_days=7)
+    assert [(n["id"], n.get("keep")) for n in reopened.notes] == [(2, True)]
+    with pytest.raises(ValueError):
+        ex7_2.ExpiringMemory(tmp_path / "x.json", ttl_days=0)

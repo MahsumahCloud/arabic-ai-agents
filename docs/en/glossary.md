@@ -90,6 +90,21 @@ Terms are listed in the order they appear in the lessons. The [Arabic glossary](
 | Protocol Error | A problem with the request itself, sent as a JSON-RPC `error` and read by the client | 06 |
 | Tool Error | A normal result with `isError: true` and a message the model reads to fix its input | 06 |
 | Allow-list | The tools a client lets run without asking, decided by the user, not the server | 06 |
+| Retrieval-Augmented Generation (RAG) | Search first for what relates to the question, then give the model only what you found to answer from | 07 |
+| Chunk | A small part of a document: the unit of search and of citation, with a stable id such as `lab.md#2` | 07 |
+| Chunking | Splitting documents into chunks by heading and paragraph, never cutting a sentence | 07 |
+| Overlap | Repeating a chunk's last paragraph at the start of the next, so no idea is lost at a border | 07 |
+| Vector (Embedding) | A list of numbers standing for a text; close texts have close vectors | 07 |
+| Embedding Model | A model trained on a lot of text to turn text into a vector that reflects its meaning | 07 |
+| Cosine Similarity | How close two vectors are: 1 for the same direction, 0 for unrelated | 07 |
+| Keyword Search (BM25) | A ranking that weighs rare words, and their repetition in a short chunk, more heavily | 07 |
+| Vector Search | Ranking chunks by how close their vectors are to the question's vector | 07 |
+| Hybrid Search | Keyword search and vector search together, with the two rankings merged | 07 |
+| Reciprocal Rank Fusion (RRF) | Each chunk gets `1 / (60 + its rank)` from each list, and the scores are added | 07 |
+| Context Budget | The most retrieved text sent to the model in one request | 07 |
+| Search Result Block (`search_result`) | A Claude API block with a source, a title and content, which the model cites on its own | 07 |
+| Long-term Memory | Notes that outlast the conversation, written only with the user's approval | 07 |
+| Poisoned Chunk | Text in your sources that tries to give the model orders; search finds it like any other text | 07 |
 
 ---
 

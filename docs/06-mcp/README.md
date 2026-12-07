@@ -318,6 +318,6 @@ results.append({"type": "tool_result", "tool_use_id": block.id, "content": text,
 
 ---
 
-<p align="center"><b>السابق:</b> <a href="../05-agent-skills/README.md">الدرس 05: مهارات الوكيل الذكي</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> الدرس 07 في خريطة الدورة</p>
+<p align="center"><b>السابق:</b> <a href="../05-agent-skills/README.md">الدرس 05: مهارات الوكيل الذكي</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> <a href="../07-memory-rag/README.md">الدرس 07: الذاكرة الطويلة والاسترجاع</a></p>
 
 </div>
