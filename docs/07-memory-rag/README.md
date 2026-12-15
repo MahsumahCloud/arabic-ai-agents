@@ -319,6 +319,6 @@ $ python lessons/07/rag_agent.py --search "كم رسوم العضوية للطل
 
 ---
 
-<p align="center"><b>السابق:</b> <a href="../06-mcp/README.md">الدرس 06: بروتوكول MCP</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> الدرس 08 في خريطة الدورة</p>
+<p align="center"><b>السابق:</b> <a href="../06-mcp/README.md">الدرس 06: بروتوكول MCP</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> <a href="../08-evaluation/README.md">الدرس 08: تقييم الوكلاء</a></p>
 
 </div>

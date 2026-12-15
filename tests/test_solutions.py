@@ -236,3 +236,40 @@ def test_expiring_memory(tmp_path):
     assert [(n["id"], n.get("keep")) for n in reopened.notes] == [(2, True)]
     with pytest.raises(ValueError):
         ex7_2.ExpiringMemory(tmp_path / "x.json", ttl_days=0)
+
+
+# ---- lesson 08 --------------------------------------------------------------
+
+ex8_1 = load("solutions/08/ex1_reliability.py")
+ex8_2 = load("solutions/08/ex2_pairwise.py")
+
+
+def _try(case, passed, scored=True):
+    return {"case": case, "passed": passed, "scored": scored}
+
+
+def test_pass_at_k_and_pass_hat_k():
+    rows = [_try("steady", True), _try("steady", True), _try("steady", True),
+            _try("flaky", True), _try("flaky", False), _try("flaky", True),
+            _try("broken", False), _try("broken", False), _try("broken", False),
+            _try("cut", True), _try("cut", True, scored=False)]   # only one scored try: left out at k=3
+    result = ex8_1.reliability(rows, k=3)
+    assert result["cases"] == 3
+    assert result["pass_at_k"] == pytest.approx(2 / 3)
+    assert result["pass_hat_k"] == pytest.approx(1 / 3)
+    assert result["flaky"] == ["flaky"]
+    assert ex8_1.reliability(rows, k=1)["pass_at_k"] == ex8_1.reliability(rows, k=1)["pass_hat_k"]
+    with pytest.raises(ValueError):
+        ex8_1.reliability(rows, k=0)
+
+
+def test_pairwise_judge_cancels_position_bias():
+    always_first = lambda q, first, second: "first"            # noqa: E731: a judge that only sees order
+    by_length = lambda q, first, second: "first" if len(first) < len(second) else "second"  # noqa: E731
+    assert ex8_2.pairwise(always_first, "س", "قصير", "جواب أطول بكثير") == "tie"
+    assert ex8_2.pairwise(by_length, "س", "قصير", "جواب أطول بكثير") == "a"
+    assert ex8_2.pairwise(by_length, "س", "جواب أطول بكثير", "قصير") == "b"
+    assert ex8_2.position_bias(always_first, [("س", "x", "yy"), ("س", "z", "w")]) == 1.0
+    assert ex8_2.position_bias(by_length, [("س", "x", "yy")]) == 0.0
+    with pytest.raises(ValueError):
+        ex8_2.pairwise(lambda q, a, b: "both", "س", "a", "b")

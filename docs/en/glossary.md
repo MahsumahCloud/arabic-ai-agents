@@ -105,6 +105,19 @@ Terms are listed in the order they appear in the lessons. The [Arabic glossary](
 | Search Result Block (`search_result`) | A Claude API block with a source, a title and content, which the model cites on its own | 07 |
 | Long-term Memory | Notes that outlast the conversation, written only with the user's approval | 07 |
 | Poisoned Chunk | Text in your sources that tries to give the model orders; search finds it like any other text | 07 |
+| Evaluation (Eval) | A fixed set of cases the agent is run on, with results measured as numbers, before and after every change | 08 |
+| Eval Case | One question with what must hold in the answer, plus a reference answer that passes the checks | 08 |
+| Grader | The function that turns one run into a verdict: pass or fail, with a reason | 08 |
+| Atomic Check | A check of one named property, so a failure tells you which property broke | 08 |
+| LLM Judge | A second model that judges what a code check cannot see, one specific criterion per request | 08 |
+| Calibration | Comparing a judge's verdicts with human labels on known cases before trusting its numbers | 08 |
+| Oracle | A known-correct answer run through the grader: if it fails, the grader is broken | 08 |
+| Null Baseline | An empty answer run through the grader: if it passes, the grader is too lenient | 08 |
+| Infrastructure Error | A timeout, outage or API error; recorded on its own, never counted as a wrong answer | 08 |
+| Confidence Interval | The range the true pass rate most likely lies in; it narrows as cases grow | 08 |
+| Noise Floor | The smallest difference you can tell apart from chance, roughly `1 / √(number of runs)` | 08 |
+| Paired Comparison | Comparing two versions on the same cases, case by case, then averaging the differences | 08 |
+| `pass@k` and `pass^k` | The first: at least one of k tries passed; the second: every try passed | 08 |
 
 ---
 

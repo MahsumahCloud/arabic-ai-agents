@@ -23,3 +23,4 @@ __pycache__/
 .env
 lessons/07/memory.json
 lessons/07/*.tmp
+lessons/08/results/
