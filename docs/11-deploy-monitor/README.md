@@ -254,6 +254,6 @@ no alerts
 
 ---
 
-<p align="center"><b>السابق:</b> <a href="../10-multi-agent/README.md">الدرس 10: أنظمة الوكلاء المتعددين</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> الدرس 12 في خريطة الدورة</p>
+<p align="center"><b>السابق:</b> <a href="../10-multi-agent/README.md">الدرس 10: أنظمة الوكلاء المتعددين</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> <a href="../12-capstone/README.md">الدرس 12: مشروع التخرّج</a></p>
 
 </div>

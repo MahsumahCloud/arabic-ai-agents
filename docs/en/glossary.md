@@ -154,6 +154,14 @@ Terms are listed in the order they appear in the lessons. The [Arabic glossary](
 | Percentile (p95) | A value below which a share of the measurements fall; p95 is roughly what the slowest 5% waited | 11 |
 | Alert | A message to a person when a number crosses a threshold; it must be rare and meaningful | 11 |
 | Canary | Questions with known answers sent through the real service after every deploy; if they fail, roll back | 11 |
+| Capstone | A project that assembles the course's pieces into one working system, from the spec to production | 12 |
+| Assembly | Joining ready pieces into a system without rewriting them | 12 |
+| Wrapping | Adding behaviour to a piece with a subclass or a function around it, without editing the piece itself | 12 |
+| Release Gate | A set of checks run before every deploy that gives one decision: ship or don't | 12 |
+| Exit Code | The number a program returns when it ends: 0 for success, anything else for failure, so deploy tools can rely on it | 12 |
+| Crashed Check | A check that raised an exception and so checked nothing; it counts as a failure, never a pass | 12 |
+| Watch Window | The first stretch after a deploy, when any alert is a reason to roll back | 12 |
+| Rollback | Bringing back the previous version when the new one fails, by rules written in advance | 12 |
 
 ---
 

@@ -367,3 +367,32 @@ def test_steady_alert_ignores_flapping():
     assert [alert.observe(b) for b in flapping] == [None] * 6 and not alert.firing
     events = [alert.observe(b) for b in [True, True, True, False, True, False, False]]
     assert events == [None, None, "fire", None, None, None, "clear"]
+
+
+# ---- lesson 12 --------------------------------------------------------------
+
+ex12_1 = load("solutions/12/ex1_release_notes.py")
+ex12_2 = load("solutions/12/ex2_rollback.py")
+
+
+def test_release_notes_put_blockers_first():
+    from types import SimpleNamespace as C
+    results = [C(name="spec", lesson="04", passed=True, detail="9 requirements"),
+               C(name="red team", lesson="09", passed=False, detail="attack got through: reply-flood | x")]
+    notes = ex12_1.release_notes("v1.2.0", False, results)
+    assert notes.startswith("## v1.2.0: NOT ready to ship")
+    assert notes.index("Blocked by") < notes.index("| Check |")
+    assert "reply-flood \\| x" in notes and notes.count("\n| ") == 3
+    assert "Blocked by" not in ex12_1.release_notes("v1.2.1", True, results[:1])
+
+
+@pytest.mark.parametrize("canary, alerts, minutes, decision", [
+    (False, [], 5, "rollback"),
+    (True, ["errors: 9%"], 10, "rollback"),
+    (True, ["latency: p95 is 25 s"], 300, "investigate"),
+    (True, [], 45, "keep"),
+    (True, [], 5, "watch"),
+    (None, [], 45, "watch"),
+])
+def test_after_deploy_rules(canary, alerts, minutes, decision):
+    assert ex12_2.after_deploy(canary, alerts, minutes)[0] == decision

@@ -19,7 +19,7 @@
 <p align="center">
   <img alt="Python 3.10+" src="assets/badges/python-ar.svg" height="34">
   <img alt="الاختبارات: دون اتصال وبلا مفتاح" src="assets/badges/tests-ar.svg" height="34">
-  <img alt="الدروس: 12 من 13" src="assets/badges/lessons-ar.svg" height="34">
+  <img alt="الدروس: 13 من 13" src="assets/badges/lessons-ar.svg" height="34">
   <img alt="الشيفرة: MIT" src="assets/badges/code-ar.svg" height="34">
   <img alt="المحتوى: CC BY 4.0" src="assets/badges/content-ar.svg" height="34">
 </p>
@@ -93,7 +93,7 @@ plan: ابحث عن مراحل الثمرة / اقرأ الأسطر / أجب م�
 | <img src="assets/icons/security.svg" width="32" height="32" alt=""> | 09 | [أمان الوكلاء](docs/09-security/README.md) | بوّاب بين النموذج وكل أداة: أدوار بأقل صلاحية، وسماح أو سؤال أو رفض بخمس قواعد، والمزيج الخطر، وموافقة واعية، وتسوير النص الخارجي، وسجل مسلسل بلا أسرار، وفريق هجوم يعمل دون اتصال | **متاح** |
 | <img src="assets/icons/multi.svg" width="32" height="32" alt=""> | 10 | [أنظمة الوكلاء المتعددين](docs/10-multi-agent/README.md) | متى تقسم العمل ومتى لا تقسمه، وخطة بمخرجات منظّمة تفحصها الشيفرة، وعمّال من وكيل الدرس 07 بسياق جديد ونموذج أرخص وقراءة فقط، وتوازٍ يعزل الفشل، وجمع من التقارير وحدها، وقياس الكلفة مقابل وكيل واحد | **متاح** |
 | <img src="assets/icons/deploy.svg" width="32" height="32" alt=""> | 11 | [النشر والمراقبة](docs/11-deploy-monitor/README.md) | وكيل الدرس 07 خدمة ويب صغيرة: إعدادات تُفحص عند البدء، وأربعة حراس (الشكل، وحد لكل عضو، وميزانية يومية، ومهلة)، ورمز لكل فشل، وسطر سجل بلا نص السؤال، وp95 ونسبة الأخطاء والكلفة وتنبيهات نادرة | **متاح** |
-| <img src="assets/icons/capstone-soon.svg" width="32" height="32" alt=""> | 12 | مشروع التخرّج | وكيل متكامل من الفكرة إلى التشغيل | قريباً |
+| <img src="assets/icons/capstone.svg" width="32" height="32" alt=""> | 12 | [مشروع التخرّج](docs/12-capstone/README.md) | مساعد النادي في الخدمة من قطع الدورة دون إعادة كتابة: مواصفات تُفحص، ووكيل الدرس 07 مع سجل الدرس 09 داخل خدمة الدرس 11، وبوابة إصدار من ستة فحوص دون اتصال تقول «انشر» أو «لا تنشر»، وقواعد مكتوبة للإبقاء أو الرجوع، ومشروعك أنت | **متاح** |
 
 كل درس فيه: شرح بالعربية الفصحى، ورسوم توضيحية، وشيفرة قابلة للتشغيل، و«أخطاء شائعة»، و«اختبر نفسك»، وتمارين بحلول منفصلة، ومصطلحات تُجمع في [المسرد](docs/glossary.md). وكل درس له نسخة إنجليزية كاملة.
 
@@ -120,6 +120,7 @@ python lessons/08/run_eval.py --smoke                 # test the grader before t
 python lessons/09/redteam.py                          # attack the policy, offline
 python lessons/10/contracts.py                        # the plan contract, offline
 python lessons/11/monitor.py lessons/11/sample_log.jsonl   # a day of logs, offline
+python lessons/12/release_gate.py                     # ship, or do not ship? offline
 ```
 
 </div>
@@ -158,7 +159,7 @@ python lessons/11/monitor.py lessons/11/sample_log.jsonl   # a day of logs, offl
 
 ## إن نفعتك الدورة
 
-إن وجدت في الدورة فائدة، فنجمة ⭐ على المستودع تساعد مبرمجين آخرين على الوصول إليها، وتخبرنا أن الدروس القادمة تستحق الإسراع. لا نطلب أكثر من ذلك، ولا نعد بشيء في مقابله.
+إن وجدت في الدورة فائدة، فنجمة ⭐ على المستودع تساعد مبرمجين آخرين على الوصول إليها، وتخبرنا أن الدورة تستحق أن نواصل تحسينها. لا نطلب أكثر من ذلك، ولا نعد بشيء في مقابله.
 
 ## ساهم معنا
 
