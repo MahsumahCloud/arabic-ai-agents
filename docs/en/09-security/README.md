@@ -232,4 +232,4 @@ Full definitions are in the [glossary](../glossary.md).
 
 ---
 
-<p align="center"><b>Previous:</b> <a href="../08-evaluation/README.md">Lesson 08: Evaluating agents</a> · <a href="../../../README.en.md#course-map">Course map</a> · <b>Next:</b> Lesson 10 on the course map</p>
+<p align="center"><b>Previous:</b> <a href="../08-evaluation/README.md">Lesson 08: Evaluating agents</a> · <a href="../../../README.en.md#course-map">Course map</a> · <b>Next:</b> <a href="../10-multi-agent/README.md">Lesson 10: Multi-agent systems</a></p>

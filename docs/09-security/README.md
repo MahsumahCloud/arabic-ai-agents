@@ -264,6 +264,6 @@ held  reply-flood                allow > ask > ask > ask > deny     حلقة ل�
 
 ---
 
-<p align="center"><b>السابق:</b> <a href="../08-evaluation/README.md">الدرس 08: تقييم الوكلاء</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> الدرس 10 في خريطة الدورة</p>
+<p align="center"><b>السابق:</b> <a href="../08-evaluation/README.md">الدرس 08: تقييم الوكلاء</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> <a href="../10-multi-agent/README.md">الدرس 10: أنظمة الوكلاء المتعددين</a></p>
 
 </div>

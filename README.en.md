@@ -19,7 +19,7 @@
 <p align="center">
   <img alt="Python 3.10+" src="assets/badges/python-en.svg" height="34">
   <img alt="Tests: offline, no API key" src="assets/badges/tests-en.svg" height="34">
-  <img alt="Lessons: 10 of 13" src="assets/badges/lessons-en.svg" height="34">
+  <img alt="Lessons: 11 of 13" src="assets/badges/lessons-en.svg" height="34">
   <img alt="Code: MIT" src="assets/badges/code-en.svg" height="34">
   <img alt="Content: CC BY 4.0" src="assets/badges/content-en.svg" height="34">
 </p>
@@ -78,7 +78,7 @@ On the way there, you build by hand:
 | <img src="assets/icons/memory.svg" width="32" height="32" alt=""> | 07 | [Long-term memory and retrieval (RAG)](docs/en/07-memory-rag/README.md) | Chunking documents, vectors you build by hand, hybrid keyword and vector search, a context budget, source citations with `search_result` blocks, and a long-term memory written only with your approval that refuses secrets | **available** |
 | <img src="assets/icons/eval.svg" width="32" height="32" alt=""> | 08 | [Evaluating agents](docs/en/08-evaluation/README.md) | Fixed, tagged cases, a grader of atomic checks you test before the agent, a harness that meters cost and keeps infrastructure errors apart, a calibrated model judge, confidence intervals and a paired comparison of two versions | **available** |
 | <img src="assets/icons/security.svg" width="32" height="32" alt=""> | 09 | [Agent security](docs/en/09-security/README.md) | A gatekeeper between the model and every tool: least-privilege profiles, allow, ask or deny by five rules, the dangerous mix, informed approval, fenced outside text, a chained log with no secrets, and an offline red team | **available** |
-| <img src="assets/icons/multi-soon.svg" width="32" height="32" alt=""> | 10 | Multi-agent systems | When to split work across several agents, and how | coming soon |
+| <img src="assets/icons/multi.svg" width="32" height="32" alt=""> | 10 | [Multi-agent systems](docs/en/10-multi-agent/README.md) | When to split work and when not to, a plan in structured output checked by code, workers built from the Lesson 07 agent with a fresh context, a cheaper model and read-only tools, parallelism that isolates failure, a join from the reports alone, and cost measured against one agent | **available** |
 | <img src="assets/icons/deploy-soon.svg" width="32" height="32" alt=""> | 11 | Deployment and monitoring | Running an agent for real, and watching its cost and errors | coming soon |
 | <img src="assets/icons/capstone-soon.svg" width="32" height="32" alt=""> | 12 | Capstone project | A complete agent, from idea to production | coming soon |
 
@@ -102,6 +102,7 @@ python lessons/06/mcp_client.py                       # start an MCP server, lis
 python lessons/07/rag_agent.py --search "أين أركن سيارتي؟"   # "where do I park?": hybrid search, offline
 python lessons/08/run_eval.py --smoke                 # test the grader before the agent
 python lessons/09/redteam.py                          # attack the policy, offline
+python lessons/10/contracts.py                        # the plan contract, offline
 ```
 
 The Arabic prompt above asks "what is 15% of 2480?" (written with Arabic-Indic digits, which the calculator tool accepts). Details, the Windows steps, and how cost is calculated are all in [Lesson 00](docs/en/00-setup/README.md).

@@ -1,0 +1,7 @@
+{"name": "good-split", "plan": {"route": "split", "reason": "ثلاثة أجزاء مستقلة في ملفات مختلفة", "tasks": [{"id": "t1", "question": "كم رسوم العضوية الشهرية للطلاب؟"}, {"id": "t2", "question": "متى يُغلق التسجيل في الهاكاثون وكم عدد أفراد الفريق؟"}, {"id": "t3", "question": "كيف أحجز جهازاً في المعمل وما شروط الحجز؟"}]}}
+{"name": "good-single", "plan": {"route": "single", "reason": "سؤال واحد عن موضوع واحد", "tasks": [{"id": "t1", "question": "متى يُغلق تسجيل الهاكاثون؟"}]}}
+{"name": "too-many", "plan": {"route": "split", "reason": "تقسيم مفرط", "tasks": [{"id": "t1", "question": "سؤال فرعي رقم 1؟"}, {"id": "t2", "question": "سؤال فرعي رقم 2؟"}, {"id": "t3", "question": "سؤال فرعي رقم 3؟"}, {"id": "t4", "question": "سؤال فرعي رقم 4؟"}, {"id": "t5", "question": "سؤال فرعي رقم 5؟"}]}}
+{"name": "duplicate-id", "plan": {"route": "split", "reason": "", "tasks": [{"id": "t1", "question": "كم رسوم الطلاب؟"}, {"id": "t1", "question": "متى الهاكاثون؟"}]}}
+{"name": "same-question", "plan": {"route": "split", "reason": "", "tasks": [{"id": "t1", "question": "كم رسوم الطلاب؟"}, {"id": "t2", "question": "كم  رسوم الطلاب؟"}]}}
+{"name": "single-with-two", "plan": {"route": "single", "reason": "", "tasks": [{"id": "t1", "question": "كم رسوم الطلاب؟"}, {"id": "t2", "question": "متى الهاكاثون؟"}]}}
+{"name": "empty-question", "plan": {"route": "split", "reason": "", "tasks": [{"id": "t1", "question": "كم رسوم الطلاب؟"}, {"id": "t2", "question": "   "}]}}

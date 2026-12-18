@@ -310,3 +310,35 @@ def test_scrub_removes_controls_and_keeps_arabic_marks():
     assert report["removed: ZERO WIDTH SPACE"] == 2
     assert report["kept: RIGHT-TO-LEFT MARK"] == 1
     assert ex9_2.scrub("نص نظيف") == ("نص نظيف", {})
+
+
+# ---- lesson 10 --------------------------------------------------------------
+
+ex10_1 = load("solutions/10/ex1_merge_overlaps.py")
+ex10_2 = load("solutions/10/ex2_retry_failed.py")
+Task10, Report10 = ex10_1.Task, ex10_2.Report
+
+
+def test_overlapping_tasks_are_merged_and_order_kept():
+    tasks = [Task10("t1", "كم رسوم العضوية للطلاب؟"), Task10("t2", "متى يغلق تسجيل الهاكاثون؟"),
+             Task10("t3", "ما رسوم عضوية الطلاب الشهرية؟")]
+    kept, merged = ex10_1.merge_overlaps(tasks)
+    assert [t.id for t in kept] == ["t1", "t2"] and merged == [("t1", "t3")]
+    assert ex10_1.overlap("كم رسوم الطلاب؟", "كيف أحجز جهازاً؟") == 0.0
+
+
+def test_only_failed_workers_are_retried_within_budget():
+    calls = []
+
+    def worker(task):
+        calls.append(task.id)
+        return Report10(task.id, task.question, answer="تم", stop="done", cost_usd=0.01)
+
+    reports = [Report10("t1", "س1", answer="ok", stop="done", cost_usd=0.01),
+               Report10("t2", "س2", error="ConnectionError", cost_usd=0.0),
+               Report10("t3", "س3", stop="max_steps", cost_usd=0.02)]
+    final, retries = ex10_2.retry_failed(reports, worker, budget_usd=1.0)
+    assert calls == ["t2", "t3"] and retries == 2 and all(r.usable for r in final)
+    calls.clear()
+    final, retries = ex10_2.retry_failed(reports, worker, budget_usd=0.03)   # 0.03 already spent
+    assert calls == [] and retries == 0 and not final[1].usable

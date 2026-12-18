@@ -130,6 +130,17 @@ Terms are listed in the order they appear in the lessons. The [Arabic glossary](
 | Redaction | Replacing secrets and private numbers with a marker such as `[phone]` before anything is logged | 09 |
 | Hash-chained Log | A log where every line carries the fingerprint of the line before, so any edit or deletion shows | 09 |
 | Red Team | Attack cases you write yourself and play against your own policy, to find holes before others do | 09 |
+| Multi-agent System | Several agents sharing one job, each with its own context and tools; worth its cost only under conditions | 10 |
+| Lead Agent | The agent that splits the question into tasks, then joins the workers' reports into one answer | 10 |
+| Worker | An agent that takes one task with a fresh context and limited tools, and returns a report | 10 |
+| Plan | The lead's decision to split or not, and its task list, in a fixed schema that code checks | 10 |
+| Structured Output | Requiring the model to answer in JSON that matches a schema, through `output_config.format` | 10 |
+| Context Isolation | Each worker fills its own context with its own reading, so no single context gets crowded | 10 |
+| Parallelism | Running workers at the same time, so the team finishes near the time of the slowest one | 10 |
+| Failure Isolation | A worker's error becomes a failed report and does not stop the rest of the team | 10 |
+| Join | The lead's last step: one answer from the reports alone, naming the missing part | 10 |
+| Team Depth | How many levels of agents can start other agents; one level in this lesson | 10 |
+| Parallelism Cap | The most workers at one time, which protects against rate limits | 10 |
 
 ---
 
