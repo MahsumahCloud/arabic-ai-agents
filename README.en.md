@@ -29,6 +29,8 @@
   <a href="#course-map"><img src="assets/buttons/map-en.svg" alt="Course map" height="56"></a>
 </p>
 
+<p align="center"><b>The course is complete: 13 lessons, from setup to the <a href="docs/en/12-capstone/README.md">capstone project</a>.</b></p>
+
 <p align="center"><a href="docs/en/glossary.md">Glossary</a> · <a href="CONTRIBUTING.en.md">Contributing</a></p>
 
 ## What makes this course different

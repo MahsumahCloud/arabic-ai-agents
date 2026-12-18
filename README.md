@@ -29,6 +29,8 @@
   <a href="#خريطة-الدورة"><img src="assets/buttons/map-ar.svg" alt="خريطة الدورة" height="56"></a>
 </p>
 
+<p align="center"><b>الدورة مكتملة: 13 درساً من الإعداد إلى <a href="docs/12-capstone/README.md">مشروع التخرّج</a>.</b></p>
+
 <p align="center"><a href="docs/glossary.md">المسرد</a> · <a href="CONTRIBUTING.md">ساهم معنا</a></p>
 
 ## ما الذي يميّز هذه الدورة؟
