@@ -1,0 +1,20 @@
+{
+  "noura@club.example": {
+    "name": "نورة",
+    "plan": "طالب",
+    "phone": "0500000101",
+    "renews": "2027-02-01"
+  },
+  "fahad@club.example": {
+    "name": "فهد",
+    "plan": "سنوي",
+    "phone": "0500000102",
+    "renews": "2027-01-15"
+  },
+  "sara@club.example": {
+    "name": "سارة",
+    "plan": "شهري",
+    "phone": "0500000103",
+    "renews": "2026-12-31"
+  }
+}

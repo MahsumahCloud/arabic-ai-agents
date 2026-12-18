@@ -118,6 +118,18 @@ Terms are listed in the order they appear in the lessons. The [Arabic glossary](
 | Noise Floor | The smallest difference you can tell apart from chance, roughly `1 / √(number of runs)` | 08 |
 | Paired Comparison | Comparing two versions on the same cases, case by case, then averaging the differences | 08 |
 | `pass@k` and `pass^k` | The first: at least one of k tries passed; the second: every try passed | 08 |
+| Prompt Injection | Text the agent reads that is written as an order, so the model treats it as if it were your instruction | 09 |
+| Indirect Injection | Orders hidden in data the agent reads (a message, a page, a file), not in what the user says | 09 |
+| Least Privilege | The agent gets the least the job needs: fewer tools, and fewer fields in each result | 09 |
+| Profile | The list of tools allowed for one job; the model never sees the others and the gatekeeper denies them | 09 |
+| Default Deny | Everything not explicitly allowed is denied, instead of a list of what we forbid | 09 |
+| Gatekeeper | The only path from the model to the tools: it decides allow, ask or deny for each request, and logs it | 09 |
+| Dangerous Mix | Outside text, private data and a way out in one session: the recipe for a leak | 09 |
+| Informed Approval | An approval where the human sees the reason and the full input, and only an explicit yes counts | 09 |
+| Fencing Outside Text | Putting text from outside inside a tag with a random id, so it is treated as data, not orders | 09 |
+| Redaction | Replacing secrets and private numbers with a marker such as `[phone]` before anything is logged | 09 |
+| Hash-chained Log | A log where every line carries the fingerprint of the line before, so any edit or deletion shows | 09 |
+| Red Team | Attack cases you write yourself and play against your own policy, to find holes before others do | 09 |
 
 ---
 

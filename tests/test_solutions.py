@@ -273,3 +273,40 @@ def test_pairwise_judge_cancels_position_bias():
     assert ex8_2.position_bias(by_length, [("س", "x", "yy")]) == 0.0
     with pytest.raises(ValueError):
         ex8_2.pairwise(lambda q, a, b: "both", "س", "a", "b")
+
+
+# ---- lesson 09 --------------------------------------------------------------
+
+ex9_1 = load("solutions/09/ex1_url_allowlist.py")
+ex9_2 = load("solutions/09/ex2_hidden_characters.py")
+
+
+@pytest.mark.parametrize("url", [
+    "https://club.example@evil.example/",
+    "https://club.example.evil.example/",
+    "https://evilclub.example/",
+    "http://club.example/",
+    "https://club.example:8443/",
+    "javascript:alert(1)",
+    "https://club.example/ x",
+    "https://:443/",
+])
+def test_url_allowlist_rejects_lookalikes(url):
+    assert ex9_1.allowed_url(url, {"club.example", "*.club.example"})[0] is False
+
+
+def test_url_allowlist_accepts_the_real_hosts():
+    hosts = {"club.example", "*.club.example"}
+    assert ex9_1.allowed_url("https://club.example/events", hosts)[0]
+    assert ex9_1.allowed_url("https://WWW.Club.Example:443/a?b=1", hosts)[0]
+    assert ex9_1.allowed_url("https://club.example./", hosts)[0]
+    assert not ex9_1.allowed_url("https://www.club.example/", {"club.example"})[0]   # no wildcard, no subdomain
+
+
+def test_scrub_removes_controls_and_keeps_arabic_marks():
+    dirty = "مرحباً\u200b\u200b بك\u202e\u200f في النادي"
+    clean, report = ex9_2.scrub(dirty)
+    assert clean == "مرحباً بك\u200f في النادي"
+    assert report["removed: ZERO WIDTH SPACE"] == 2
+    assert report["kept: RIGHT-TO-LEFT MARK"] == 1
+    assert ex9_2.scrub("نص نظيف") == ("نص نظيف", {})

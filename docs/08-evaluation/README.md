@@ -305,6 +305,6 @@ $ python lessons/08/run_eval.py --compare lessons/08/results/low.jsonl lessons/0
 
 ---
 
-<p align="center"><b>السابق:</b> <a href="../07-memory-rag/README.md">الدرس 07: الذاكرة الطويلة والاسترجاع</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> الدرس 09 في خريطة الدورة</p>
+<p align="center"><b>السابق:</b> <a href="../07-memory-rag/README.md">الدرس 07: الذاكرة الطويلة والاسترجاع</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> <a href="../09-security/README.md">الدرس 09: أمان الوكلاء</a></p>
 
 </div>
