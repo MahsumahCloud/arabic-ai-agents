@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this course in teaching or research, please cite it as below."
+title: "AI Agents in Arabic: from zero to production"
+type: software
+authors:
+  - name: "Mahsumah"
+    website: "https://mahsumaah.sa"
+repository-code: "https://github.com/MahsumahCloud/arabic-ai-agents"
+license: MIT
+keywords:
+  - ai-agents
+  - arabic
+  - claude
+  - course
