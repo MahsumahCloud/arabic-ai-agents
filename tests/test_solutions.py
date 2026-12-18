@@ -342,3 +342,28 @@ def test_only_failed_workers_are_retried_within_budget():
     calls.clear()
     final, retries = ex10_2.retry_failed(reports, worker, budget_usd=0.03)   # 0.03 already spent
     assert calls == [] and retries == 0 and not final[1].usable
+
+
+# ---- lesson 11 --------------------------------------------------------------
+
+ex11_1 = load("solutions/11/ex1_canary.py")
+ex11_2 = load("solutions/11/ex2_steady_alert.py")
+
+
+def test_canary_passes_good_answers_and_fails_bad_ones():
+    good = {"متى يُغلق تسجيل الهاكاثون؟": "يُغلق قبل الهاكاثون بأسبوع.",
+            "كم رسوم العضوية الشهرية للطلاب؟": "خمسةٌ وعشرون ريالاً."}
+    ok, rows = ex11_1.run_canaries(lambda q: (200, {"answer": good[q], "request_id": "r1"}))
+    assert ok and [r["matched"] for r in rows] == ["باسبوع", "خمسه وعشرون"]
+    ok, rows = ex11_1.run_canaries(lambda q: (503, {"error": "budget"}))
+    assert not ok and all(r["status"] == 503 for r in rows)
+    ok, _ = ex11_1.run_canaries(lambda q: (200, {"answer": "لم أجد هذا في ملفات النادي"}))
+    assert not ok
+
+
+def test_steady_alert_ignores_flapping():
+    alert = ex11_2.SteadyAlert(fire_after=3, clear_after=2)
+    flapping = [True, False, True, False, True, False]
+    assert [alert.observe(b) for b in flapping] == [None] * 6 and not alert.firing
+    events = [alert.observe(b) for b in [True, True, True, False, True, False, False]]
+    assert events == [None, None, "fire", None, None, None, "clear"]

@@ -19,7 +19,7 @@
 <p align="center">
   <img alt="Python 3.10+" src="assets/badges/python-en.svg" height="34">
   <img alt="Tests: offline, no API key" src="assets/badges/tests-en.svg" height="34">
-  <img alt="Lessons: 11 of 13" src="assets/badges/lessons-en.svg" height="34">
+  <img alt="Lessons: 12 of 13" src="assets/badges/lessons-en.svg" height="34">
   <img alt="Code: MIT" src="assets/badges/code-en.svg" height="34">
   <img alt="Content: CC BY 4.0" src="assets/badges/content-en.svg" height="34">
 </p>
@@ -79,7 +79,7 @@ On the way there, you build by hand:
 | <img src="assets/icons/eval.svg" width="32" height="32" alt=""> | 08 | [Evaluating agents](docs/en/08-evaluation/README.md) | Fixed, tagged cases, a grader of atomic checks you test before the agent, a harness that meters cost and keeps infrastructure errors apart, a calibrated model judge, confidence intervals and a paired comparison of two versions | **available** |
 | <img src="assets/icons/security.svg" width="32" height="32" alt=""> | 09 | [Agent security](docs/en/09-security/README.md) | A gatekeeper between the model and every tool: least-privilege profiles, allow, ask or deny by five rules, the dangerous mix, informed approval, fenced outside text, a chained log with no secrets, and an offline red team | **available** |
 | <img src="assets/icons/multi.svg" width="32" height="32" alt=""> | 10 | [Multi-agent systems](docs/en/10-multi-agent/README.md) | When to split work and when not to, a plan in structured output checked by code, workers built from the Lesson 07 agent with a fresh context, a cheaper model and read-only tools, parallelism that isolates failure, a join from the reports alone, and cost measured against one agent | **available** |
-| <img src="assets/icons/deploy-soon.svg" width="32" height="32" alt=""> | 11 | Deployment and monitoring | Running an agent for real, and watching its cost and errors | coming soon |
+| <img src="assets/icons/deploy.svg" width="32" height="32" alt=""> | 11 | [Deployment and monitoring](docs/en/11-deploy-monitor/README.md) | The Lesson 07 agent as a small web service: config checked at start-up, four guards (shape, per-member limit, daily budget, timeout), a code per failure, a log line without the question text, p95, error rate, cost and rare alerts | **available** |
 | <img src="assets/icons/capstone-soon.svg" width="32" height="32" alt=""> | 12 | Capstone project | A complete agent, from idea to production | coming soon |
 
 Every lesson has: a clear explanation, diagrams, runnable code, "common mistakes", a "check yourself" quiz, exercises with separate solutions, and key terms collected in the [glossary](docs/en/glossary.md). The original Arabic edition of each lesson is one click away at the top of every page.
@@ -103,6 +103,7 @@ python lessons/07/rag_agent.py --search "أين أركن سيارتي؟"   # "wh
 python lessons/08/run_eval.py --smoke                 # test the grader before the agent
 python lessons/09/redteam.py                          # attack the policy, offline
 python lessons/10/contracts.py                        # the plan contract, offline
+python lessons/11/monitor.py lessons/11/sample_log.jsonl   # a day of logs, offline
 ```
 
 The Arabic prompt above asks "what is 15% of 2480?" (written with Arabic-Indic digits, which the calculator tool accepts). Details, the Windows steps, and how cost is calculated are all in [Lesson 00](docs/en/00-setup/README.md).

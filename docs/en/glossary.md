@@ -141,6 +141,19 @@ Terms are listed in the order they appear in the lessons. The [Arabic glossary](
 | Join | The lead's last step: one answer from the reports alone, naming the missing part | 10 |
 | Team Depth | How many levels of agents can start other agents; one level in this lesson | 10 |
 | Parallelism Cap | The most workers at one time, which protects against rate limits | 10 |
+| Environment Variables | Settings that come from the process's environment, not the code; the API key comes from the secret store | 11 |
+| Fail Fast | Checking all configuration before serving any request, and refusing to start if anything is wrong | 11 |
+| Liveness Check | A route that says whether the process is alive; it never calls the model and costs nothing | 11 |
+| Readiness Check | A route that says whether the service can serve right now: valid config and budget left | 11 |
+| Token Bucket | A request limit: each member holds tokens that refill gradually, and each request takes one | 11 |
+| Circuit Breaker | Stopping costly work once a limit is reached, such as today's budget, until the cause is gone | 11 |
+| Timeout | The longest a request waits before it counts as failed | 11 |
+| HTTP Status Code | A number that says the kind of result: 200 success, 4xx a bad request, 5xx a service error | 11 |
+| Structured Log | One JSON line per event with fixed fields, read by a program | 11 |
+| Request ID | A short id returned to the user in every reply, pointing to the request's line in the log | 11 |
+| Percentile (p95) | A value below which a share of the measurements fall; p95 is roughly what the slowest 5% waited | 11 |
+| Alert | A message to a person when a number crosses a threshold; it must be rare and meaningful | 11 |
+| Canary | Questions with known answers sent through the real service after every deploy; if they fail, roll back | 11 |
 
 ---
 

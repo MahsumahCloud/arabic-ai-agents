@@ -237,6 +237,6 @@ with ThreadPoolExecutor(max_workers=min(max_parallel, len(tasks))) as pool:
 
 ---
 
-<p align="center"><b>السابق:</b> <a href="../09-security/README.md">الدرس 09: أمان الوكلاء</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> الدرس 11 في خريطة الدورة</p>
+<p align="center"><b>السابق:</b> <a href="../09-security/README.md">الدرس 09: أمان الوكلاء</a> · <a href="../../README.md#خريطة-الدورة">خريطة الدورة</a> · <b>التالي:</b> <a href="../11-deploy-monitor/README.md">الدرس 11: النشر والمراقبة</a></p>
 
 </div>
